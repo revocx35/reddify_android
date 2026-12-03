@@ -155,6 +155,7 @@ fun LibraryScreen() {
         item { LibRow(RIcons.downloaded, dark, "On this phone", "${onPhone.size} songs • plays offline") { env.nav("onphone") } }
         item { LibRow(RIcons.library, dark, "Server library", "${lib.data?.downloaded ?: 0} songs anyone played") { env.nav("serverlib") } }
         item { LibRow(RIcons.clock, grey, "Recently played", "Your history") { env.nav("recent") } }
+        item { LibRow(RIcons.sparkle, wrappedBrush, "Wrapped", "Your year in music") { env.nav("wrapped") } }
         item { LibRow(RIcons.heart, dark, "Spotify Liked Songs", "From your Spotify account") { env.nav("spotifyliked") } }
         item { MyPlaylistRows(mine, if (editing) { p -> confirm = p } else null) }
         items(spotify, key = { "${it.kind}:${it.id}" }) { c ->

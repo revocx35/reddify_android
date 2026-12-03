@@ -31,7 +31,10 @@ Client of the Reddify server (API contract: `shared/api.d.ts` in revocx35/reddif
     `screens/Browse.kt` (home, search, album, artist, playlist + "Save as my playlist"), `screens/Library.kt`
     (pencil = edit mode: ✕ deletes an own playlist after a confirm, or hides a Spotify playlist/album/artist in Reddify
     only via `PUT /api/library/hidden/{kind}/{id}`; Spotify keeps it; "Removed" lists them with Restore),
-    `screens/MyPlaylist.kt` (own playlists: edit details, add songs, remove, move up/down, delete), `screens/Account.kt`
+    `screens/MyPlaylist.kt` (own playlists: edit details, add songs, remove, move up/down, delete), `screens/Wrapped.kt`
+    (Wrapped: `GET /api/wrapped?year&tz` with the phone's UTC offset; stats, personality, top artists/songs/albums, month and
+    hour bars, "Play top songs", "Save as playlist"; full-screen story slides in a `Dialog` so they cover the mini player and
+    bottom bar; entry in Your Library and a Home banner in December / to 15 January), `screens/Account.kt`
     (sign-in, settings). `Components.kt` has the track menu with "Add to playlist" (`AddToPlaylistDialog`) and the
     2x2 `PlaylistCover`; `data/AppGraph.kt` `MyPlaylists` keeps the list for the library and the picker. Theme tokens = the web UI's; icons generated from the web's `Icon.tsx`.
 

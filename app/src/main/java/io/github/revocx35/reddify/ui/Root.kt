@@ -85,6 +85,7 @@ import io.github.revocx35.reddify.ui.screens.ServerLibraryScreen
 import io.github.revocx35.reddify.ui.screens.SettingsScreen
 import io.github.revocx35.reddify.ui.screens.SignInScreen
 import io.github.revocx35.reddify.ui.screens.SpotifyLikedScreen
+import io.github.revocx35.reddify.ui.screens.WrappedScreen
 import io.github.revocx35.reddify.ui.theme.R
 import io.github.revocx35.reddify.ui.theme.RIcons
 import io.github.revocx35.reddify.ui.theme.ReddifyTheme
@@ -157,6 +158,8 @@ private fun MainShell(graph: AppGraph, player: PlayerConnection, displayName: St
                 composable("serverlib") { ServerLibraryScreen() }
                 composable("recent") { RecentScreen() }
                 composable("spotifyliked") { SpotifyLikedScreen() }
+                composable("wrapped") { WrappedScreen(0) }
+                composable("wrapped/{year}", listOf(navArgument("year") { type = NavType.IntType })) { WrappedScreen(it.arguments?.getInt("year") ?: 0) }
                 composable("settings") { SettingsScreen(displayName, signOut) }
                 composable("album/{id}", listOf(navArgument("id") { type = NavType.StringType })) { AlbumScreen(it.arguments?.getString("id") ?: "") }
                 composable("artist/{id}", listOf(navArgument("id") { type = NavType.StringType })) { ArtistScreen(it.arguments?.getString("id") ?: "") }

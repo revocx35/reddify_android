@@ -125,6 +125,7 @@ fun HomeScreen(displayName: String) {
             h == null -> item { Loading() }
             else -> {
                 if (h.offline) item { OfflineBanner() }
+                if (wrappedSeason() != null) item(key = "wrapped") { WrappedBanner() }
                 val quick = h.sections.flatMap { it.items }.filter { it.kind == "album" || it.kind == "playlist" }.take(6)
                 if (quick.isNotEmpty()) item { QuickGrid(quick) }
                 // Keyed by position: two shelves can share a title ("Made for you" twice crashed 0.2.0 / 0.3.x while scrolling).

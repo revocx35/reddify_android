@@ -13,7 +13,7 @@ Native client for the Reddify server (github.com/revocx35/reddify). Read [ARCHIT
 
 ## Commands
 ```bash
-./gradlew --max-workers=1 :core:test :app:testDebugUnitTest                                 # 8 + 5 tests (screenshots: phone, unfolded foldable, landscape)
+./gradlew --max-workers=1 :core:test :app:testDebugUnitTest                                 # 8 + 6 tests (screenshots: phone, unfolded foldable, landscape, Wrapped)
 ./gradlew --max-workers=1 :app:testDebugUnitTest -Proborazzi.test.record=true --rerun-tasks # screenshots in app/build/screens
 ./gradlew --max-workers=1 :app:assembleRelease
 ```
@@ -40,3 +40,5 @@ and copy it to the server repo's `web/public/reddify.apk` before building the se
 - The Cast route picker needs AppCompat (`MainActivity : AppCompatActivity`, theme `Theme.AppCompat.NoActionBar`).
 - Not yet exercised on a real device/emulator (0.1.0): check playback, notification and casting on a phone.
 - Smart Shuffle state lives in `PlayerConnection` (app process), not in the service: a queue rebuilt by the system (e.g. after process death) keeps the `reddify.smart` items but the mode is off; turning it on/off again cleans up.
+- Wrapped story slides live in a full-screen `Dialog` (`usePlatformDefaultWidth = false`): drawn inside the NavHost they sat under the mini player and bottom navigation. The Wrapped data is the server's own (`listens`), not Spotify's Wrapped.
+- Gradle needs a JDK with `javac`: on the owner's build host the default JDK 25 lacks it; build with `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64` (and `-Dorg.gradle.java.home=` the same).

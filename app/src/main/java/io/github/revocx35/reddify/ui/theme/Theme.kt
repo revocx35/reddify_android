@@ -24,6 +24,11 @@ object R {
     val accentDim = Color(0xFF8F1825)
     val mini = Color(0xFF4A1219)
     val danger = Color(0xFFF15E6C)
+    // Wrapped (story slides, hero): same as the web's --wrap-* tokens
+    val wrapOrange = Color(0xFFFF8A3D)
+    val wrapViolet = Color(0xFF7A1FD1)
+    val wrapNight = Color(0xFF1E1450)
+    val wrapDeep = Color(0xFF2A0A10)
 }
 
 private val scheme = darkColorScheme(

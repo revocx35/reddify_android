@@ -141,6 +141,43 @@ data class AddTracksResponse(val added: Int = 0, val playlist: MyPlaylist = MyPl
 @Serializable
 data class SmartShuffleResponse(val tracks: List<Track> = emptyList(), val offline: Boolean = false)
 
+/** GET /api/wrapped: the user's year in music, from what they played in Reddify (not Spotify's own Wrapped). */
+@Serializable
+data class WrappedResponse(
+    val year: Int = 0,
+    val years: List<Int> = emptyList(),
+    val minutes: Long = 0,
+    val plays: Int = 0,
+    val songs: Int = 0,
+    val artists: Int = 0,
+    val topTracks: List<WrappedTrack> = emptyList(),
+    val topArtists: List<WrappedArtist> = emptyList(),
+    val topAlbums: List<WrappedAlbum> = emptyList(),
+    /** Minutes per month (January first). */
+    val months: List<Long> = emptyList(),
+    /** Plays per hour of the day in the phone's time zone. */
+    val hours: List<Int> = emptyList(),
+    val topDay: WrappedDay? = null,
+    val longestStreak: Int = 0,
+    val firstTrack: Track? = null,
+    val personality: WrappedPersonality = WrappedPersonality(),
+)
+
+@Serializable
+data class WrappedTrack(val track: Track = Track(), val plays: Int = 0)
+
+@Serializable
+data class WrappedArtist(val artist: ArtistRef = ArtistRef(), val plays: Int = 0, val minutes: Long = 0, val image: String? = null, val trackId: String = "")
+
+@Serializable
+data class WrappedAlbum(val album: AlbumRef = AlbumRef(), val artist: String = "", val cover: String? = null, val trackId: String = "", val plays: Int = 0)
+
+@Serializable
+data class WrappedDay(val date: String = "", val minutes: Long = 0)
+
+@Serializable
+data class WrappedPersonality(val id: String = "all-rounder", val name: String = "", val description: String = "")
+
 @Serializable
 data class SpotifyStatus(
     val instance: Int = 0,

@@ -133,6 +133,8 @@ class ApiClient(private val http: OkHttpClient, val base: HttpUrl, @Volatile var
     suspend fun like(id: String, on: Boolean) = send(if (on) "PUT" else "DELETE", "/api/library/liked/${enc(id)}", "{}", ok)
     suspend fun downloads(q: String, offset: Int) = get("/api/library/downloads?q=${enc(q)}&offset=$offset", TrackPage.serializer())
     suspend fun recent() = get("/api/library/recent", ListSerializer(Track.serializer()))
+    /** Wrapped for [year]; [tzMinutes] = the phone's offset east of UTC, so hours and days are local. */
+    suspend fun wrapped(year: Int, tzMinutes: Int) = get("/api/wrapped?year=$year&tz=${tzMinutes.coerceIn(-720, 840)}", WrappedResponse.serializer())
     suspend fun spotifyLiked(offset: Int) = get("/api/library/spotify-liked?offset=$offset", TrackPage.serializer())
 
     // own playlists

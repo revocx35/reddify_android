@@ -86,6 +86,7 @@ class ScreenshotTest {
                     path.startsWith("/api/album/") -> res("album.json")
                     path == "/api/library/downloads" -> res("downloads.json")
                     path == "/api/library/liked/ids" -> "[]"
+                    path == "/api/wrapped" -> res("wrapped.json")
                     path == "/api/library" -> """{"liked":12,"downloaded":3,"playlists":[{"kind":"playlist","id":"PPPPPPPPPPPPPPPPPPPPPP","name":"Road trip","subtitle":"By you","image":null},{"kind":"playlist","id":"PPPPPPPPPPPPPPPPPPPPPP","name":"Road trip","subtitle":"By you","image":null}],"hidden":[{"kind":"album","id":"QQQQQQQQQQQQQQQQQQQQQQ","name":"An old album","subtitle":"2019 • Someone","image":null}]}"""
                     else -> return MockResponse.Builder().code(404).build()
                 }
@@ -119,6 +120,29 @@ class ScreenshotTest {
         compose.onNodeWithContentDescription("Remove Road trip from Your Library").assertExists()
         compose.onRoot().captureRoboImage("build/screens/library-edit.png")
         openNowPlaying(app, "nowplaying.png")
+    }
+
+    /** Wrapped: the page from Your Library, then the story slides up to the summary card. */
+    @Test fun wrapped() {
+        val app = ApplicationProvider.getApplicationContext<ReddifyApp>()
+        compose.setContent { ReddifyRoot(app.graph, app.player) }
+        compose.waitUntil(15_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("Trending songs")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Your Library").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("Wrapped")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Wrapped").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("The Loyalist")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Play your story").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("build/screens/wrapped.png")
+        compose.onNodeWithText("Play your story").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("REDDIFY WRAPPED")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Next").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("YOU LISTENED FOR")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onRoot().captureRoboImage("build/screens/wrapped-story-minutes.png")
+        repeat(6) { compose.onNodeWithContentDescription("Next").performClick(); compose.waitForIdle() }
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("2026 WRAPPED")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onRoot().captureRoboImage("build/screens/wrapped-story-summary.png")
+        compose.onNodeWithContentDescription("Close").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("REDDIFY WRAPPED")).fetchSemanticsNodes().isEmpty() }
     }
 
     @Test fun album() {
